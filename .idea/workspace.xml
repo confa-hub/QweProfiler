@@ -5,10 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5a67c413-d012-4bc6-84ce-fc75d2209729" name="Changes" comment="Рабочая версия">
-      <change beforePath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ProcessSelectorScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ProcessSelectorScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/DashboardScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/DashboardScreen.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -104,7 +101,7 @@
       <workItem from="1769738019933" duration="597000" />
       <workItem from="1769748849347" duration="598000" />
       <workItem from="1770968936990" duration="21577000" />
-      <workItem from="1770999423034" duration="941000" />
+      <workItem from="1770999423034" duration="1262000" />
     </task>
     <task id="LOCAL-00001" summary="Реализована работа с Cpu и Memory">
       <option name="closed" value="true" />
@@ -138,7 +135,15 @@
       <option name="project" value="LOCAL" />
       <updated>1770996543790</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Рабочая версия">
+      <option name="closed" value="true" />
+      <created>1771001295607</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1771001295607</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
