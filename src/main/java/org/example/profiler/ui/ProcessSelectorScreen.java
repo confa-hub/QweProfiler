@@ -110,7 +110,6 @@ public class ProcessSelectorScreen {
             if (key.getKeyType() == KeyType.ArrowDown) {
                 if (selectedIndex < displayedVms.size() - 1) {
                     selectedIndex++;
-                    // 🔥 Если курсор ушел за нижний край, двигаем скролл вниз
                     if (selectedIndex >= scrollOffset + visibleRows) {
                         scrollOffset++;
                     }

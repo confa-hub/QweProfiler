@@ -4,12 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5a67c413-d012-4bc6-84ce-fc75d2209729" name="Changes" comment="Реализована работа с Cpu и Memory">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/JdbcProfilerScreen.java" afterDir="false" />
+    <list default="true" id="5a67c413-d012-4bc6-84ce-fc75d2209729" name="Changes" comment="Рабочая версия">
       <change beforePath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/CpuProfilerScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/CpuProfilerScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MenuScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MenuScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ProcessSelectorScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ProcessSelectorScreen.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,14 +56,14 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.QweProfiler [:ProfilerApp.main()].executor": "Run",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SONARLINT_PRECOMMIT_ANALYSIS": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.QweProfiler [:ProfilerApp.main()].executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SONARLINT_PRECOMMIT_ANALYSIS&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="ProfilerApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.profiler.ui.ProfilerApp" />
@@ -104,7 +103,8 @@
       <workItem from="1769593577729" duration="1062000" />
       <workItem from="1769738019933" duration="597000" />
       <workItem from="1769748849347" duration="598000" />
-      <workItem from="1770968936990" duration="10531000" />
+      <workItem from="1770968936990" duration="21577000" />
+      <workItem from="1770999423034" duration="941000" />
     </task>
     <task id="LOCAL-00001" summary="Реализована работа с Cpu и Memory">
       <option name="closed" value="true" />
@@ -114,11 +114,49 @@
       <option name="project" value="LOCAL" />
       <updated>1770979403645</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Реализована работа с Jdbc">
+      <option name="closed" value="true" />
+      <created>1770985706167</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1770985706167</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Реализована работа с сырой релиз">
+      <option name="closed" value="true" />
+      <created>1770994378312</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1770994378312</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Рабочая версия">
+      <option name="closed" value="true" />
+      <created>1770996543790</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1770996543790</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Реализована работа с Cpu и Memory" />
-    <option name="LAST_COMMIT_MESSAGE" value="Реализована работа с Cpu и Memory" />
+    <MESSAGE value="Реализована работа с Jdbc" />
+    <MESSAGE value="Реализована работа с сырой релиз" />
+    <MESSAGE value="Рабочая версия" />
+    <option name="LAST_COMMIT_MESSAGE" value="Рабочая версия" />
   </component>
 </project>
