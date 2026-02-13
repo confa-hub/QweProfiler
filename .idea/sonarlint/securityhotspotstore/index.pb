@@ -101,3 +101,9 @@ S
 #.idea/sonarlint/issuestore/index.pb,9\f\9fe84ebb15faf917b7def6236dba604453cc61e0
 m
 =src/main/java/org/example/profiler/ui/JdbcProfilerScreen.java,9\7\97c1a46ca1cd390b478ae34a3fb9035fd6efb582
+g
+7src/main/java/org/example/profiler/ui/GraphsScreen.java,9\d\9d674927e2bad981a99f05184b929ec3d91bb268
+f
+6src/main/java/org/example/profiler/ui/InputWindow.java,4\6\46931f5dd8136113d26093ab0830581d859f4f96
+n
+>src/main/java/org/example/profiler/ui/MBeansBrowserScreen.java,a\f\afad6cd20d6066b0eae4d761356b8e12002c3a6f

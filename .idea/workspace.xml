@@ -4,53 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5a67c413-d012-4bc6-84ce-fc75d2209729" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/AppMain.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmAttachService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmMetadata.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmMetadataCollector.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/MetadataScreen.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/controllers/JvmSelectorScreen.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/core/AttachService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/core/CpuSampler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/core/JvmConnector.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/core/MetricsCollector.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/dto/JvmProcess.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/interfaces/ScreenController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/jmx/JvmMetricsCollector.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/model/CallTreeNode.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/model/GcStats.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/model/JvmSnapshot.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/model/ThreadMetric.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/CpuProfilerScreen.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/DashboardScreen.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/HeapHistogramScreen.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MemoryScreen.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MenuScreen.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ProcessSelectorScreen.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ProfilerApp.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ScreenView.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/TextViewerScreen.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ThreadsScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sonarlint/issuestore/f/6/f614a1b7687f7759e3ae530faef19675e50f808f" beforeDir="false" />
+    <list default="true" id="5a67c413-d012-4bc6-84ce-fc75d2209729" name="Changes" comment="Реализована работа с Cpu и Memory">
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/JdbcProfilerScreen.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/f/6/f614a1b7687f7759e3ae530faef19675e50f808f" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/AppMain.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/GcStats.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/JvmAttachService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/JvmMetadata.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/JvmMetadataCollector.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/JvmMetricsFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmMetricsFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/JvmSnapshot.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/MetadataScreen.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/controllers/JvmSelectorScreen.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/dto/JvmProcess.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/interfaces/ScreenController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/jmx/JvmMetricsCollector.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/CpuProfilerScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/CpuProfilerScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MenuScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MenuScreen.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -102,7 +61,8 @@
   "keyToString": {
     "Gradle.QweProfiler [:ProfilerApp.main()].executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true"
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SONARLINT_PRECOMMIT_ANALYSIS": "true"
   }
 }]]></component>
   <component name="RunManager">
@@ -144,8 +104,21 @@
       <workItem from="1769593577729" duration="1062000" />
       <workItem from="1769738019933" duration="597000" />
       <workItem from="1769748849347" duration="598000" />
-      <workItem from="1770968936990" duration="7607000" />
+      <workItem from="1770968936990" duration="10531000" />
     </task>
+    <task id="LOCAL-00001" summary="Реализована работа с Cpu и Memory">
+      <option name="closed" value="true" />
+      <created>1770979403645</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1770979403645</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Реализована работа с Cpu и Memory" />
+    <option name="LAST_COMMIT_MESSAGE" value="Реализована работа с Cpu и Memory" />
   </component>
 </project>

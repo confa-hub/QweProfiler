@@ -18,8 +18,9 @@ public class MetricsCollector {
     private final RuntimeMXBean runtime;
     private final OperatingSystemMXBean os;
     private final List<GarbageCollectorMXBean> gcs;
+    // 1. Добавляем поле
+    private final ClassLoadingMXBean classLoading;
 
-    // Состояние для расчета дельты CPU
     private Map<Long, Long> prevThreadCpuTimes = new HashMap<>();
     private long prevTimestampNs = 0;
 
@@ -30,14 +31,21 @@ public class MetricsCollector {
         this.os = ManagementFactory.newPlatformMXBeanProxy(connection, ManagementFactory.OPERATING_SYSTEM_MXBEAN_NAME, OperatingSystemMXBean.class);
         this.gcs = ManagementFactory.getPlatformMXBeans(connection, GarbageCollectorMXBean.class);
 
-        // Включаем мониторинг времени CPU, если он выключен
+        // 2. Инициализируем бин загрузки классов
+        this.classLoading = ManagementFactory.newPlatformMXBeanProxy(
+                connection, ManagementFactory.CLASS_LOADING_MXBEAN_NAME, ClassLoadingMXBean.class);
+
         if (threads.isThreadCpuTimeSupported() && !threads.isThreadCpuTimeEnabled()) {
             threads.setThreadCpuTimeEnabled(true);
         }
     }
 
+    // 3. Добавляем геттер, который ты вызываешь в GraphsScreen
+    public int getLoadedClassCount() {
+        return classLoading.getLoadedClassCount();
+    }
+
     public JvmSnapshot capture() {
-        // 1. Базовые метрики (как раньше)
         Map<String, GcStats> gcMap = new HashMap<>();
         for (GarbageCollectorMXBean gc : gcs) {
             gcMap.put(gc.getName(), new GcStats(gc.getCollectionCount(), gc.getCollectionTime()));
@@ -46,7 +54,6 @@ public class MetricsCollector {
         double cpuLoad = os.getProcessCpuLoad();
         if (cpuLoad < 0) cpuLoad = 0.0;
 
-        // 2. Расчет Top Threads
         List<ThreadMetric> threadMetrics = calculateThreadMetrics();
 
         return new JvmSnapshot(
@@ -59,7 +66,7 @@ public class MetricsCollector {
                 threads.getDaemonThreadCount(),
                 cpuLoad,
                 gcMap,
-                threadMetrics // Передаем список
+                threadMetrics
         );
     }
 
@@ -67,16 +74,13 @@ public class MetricsCollector {
         long currentTimestampNs = System.nanoTime();
         long[] ids = threads.getAllThreadIds();
 
-        // Получаем информацию о потоках (Имя, Статус) и их CPU время
         ThreadInfo[] threadInfos = threads.getThreadInfo(ids);
         long[] currentCpuTimes = new long[ids.length];
 
-        // Запрашиваем время CPU для каждого ID
         for (int i = 0; i < ids.length; i++) {
             currentCpuTimes[i] = threads.getThreadCpuTime(ids[i]);
         }
 
-        // Если это первый запуск, мы не можем посчитать дельту, просто сохраняем состояние
         if (prevTimestampNs == 0) {
             saveState(ids, currentCpuTimes, currentTimestampNs);
             return Collections.emptyList();
@@ -90,25 +94,18 @@ public class MetricsCollector {
             long currentCpu = currentCpuTimes[i];
             ThreadInfo info = threadInfos[i];
 
-            if (info == null || currentCpu == -1) continue; // Поток мог умереть
+            if (info == null || currentCpu == -1) continue;
 
-            // Берем предыдущее значение
             long prevCpu = prevThreadCpuTimes.getOrDefault(id, 0L);
 
-            // Если поток новый, prevCpu будет 0, дельта будет огромной.
-            // Игнорируем скачок для новых потоков, считаем загрузку 0 в первый такт.
             if (!prevThreadCpuTimes.containsKey(id)) {
                 prevCpu = currentCpu;
             }
 
             long cpuDeltaNs = currentCpu - prevCpu;
-            if (cpuDeltaNs < 0) cpuDeltaNs = 0; // На всякий случай
+            if (cpuDeltaNs < 0) cpuDeltaNs = 0;
 
-            // Формула: (CPU_Delta / Time_Delta) * 100
             double load = (double) cpuDeltaNs / timeDeltaNs * 100.0;
-
-            // Корректировка: иногда из-за многоядерности или точности таймера может быть > 100% на одном ядре
-            // Но мы оставим как есть, это честно.
 
             metrics.add(new ThreadMetric(
                     id,
@@ -119,13 +116,10 @@ public class MetricsCollector {
             ));
         }
 
-        // Сортируем: сверху самые нагруженные
         metrics.sort((a, b) -> Double.compare(b.cpuLoadPercent(), a.cpuLoadPercent()));
 
-        // Сохраняем состояние для следующего такта
         saveState(ids, currentCpuTimes, currentTimestampNs);
 
-        // Возвращаем Топ-20, чтобы не забивать память
         return metrics.stream().limit(20).collect(Collectors.toList());
     }
 

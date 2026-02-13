@@ -11,7 +11,7 @@ import javax.management.MBeanServerConnection;
 import javax.management.ObjectName;
 import javax.management.remote.JMXConnector;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -22,13 +22,10 @@ public class JdbcProfilerScreen implements ScreenView {
     private final String pid;
     private final String mbeanName = "org.example.test:type=SqlStats";
 
-    // Состояние навигации
     private int selectedRow = 0;
     private int scrollOffset = 0;
 
-    // Внутренний класс для удобной сортировки
-    private record QueryRow(String sql, long count, long totalTime, double avgTime) {}
-
+    private record QueryRow(String sql, long count, long totalTime, double avgTime, String example) {}
     public JdbcProfilerScreen(Screen screen, String pid) {
         this.screen = screen;
         this.pid = pid;
@@ -48,18 +45,12 @@ public class JdbcProfilerScreen implements ScreenView {
                 if (!mbsc.isRegistered(objectName)) {
                     drawError(tg);
                 } else {
-                    // 1. Получаем данные
                     @SuppressWarnings("unchecked")
                     Map<String, String> rawStats = (Map<String, String>) mbsc.getAttribute(objectName, "QueryStats");
-
-                    // 2. Преобразуем в список объектов
                     List<QueryRow> rows = parseAndSort(rawStats);
 
-                    // 3. Рисуем таблицу с учетом скролла
                     drawTable(tg, rows);
 
-                    // 4. Обработка кнопок навигации
-                    // Input loop внутри основного цикла для отзывчивости
                     long startLoop = System.currentTimeMillis();
                     while (System.currentTimeMillis() - startLoop < 1000) {
                         KeyStroke key = screen.pollInput();
@@ -85,13 +76,18 @@ public class JdbcProfilerScreen implements ScreenView {
                                     scrollOffset = selectedRow;
                                 }
                             }
+                            else if (key.getKeyType() == KeyType.Enter) {
+                                if (!rows.isEmpty() && selectedRow < rows.size()) {
+                                    String realSql = rows.get(selectedRow).example();
+                                    new TextViewerScreen(screen, "Last Executed SQL", Arrays.asList(realSql)).show();
+                                }
+                            }
                         }
                         Thread.sleep(20);
                     }
                 }
 
                 if (!running) break;
-
                 screen.refresh();
             }
         } catch (Exception e) {
@@ -107,18 +103,20 @@ public class JdbcProfilerScreen implements ScreenView {
         for (Map.Entry<String, String> entry : rawStats.entrySet()) {
             try {
                 String[] parts = entry.getValue().split(";");
+                // Теперь ожидаем 4 части, но совместимость оставим
                 if (parts.length >= 3) {
                     long count = Long.parseLong(parts[0]);
                     long total = Long.parseLong(parts[1]);
-                    // Avg считаем сами для точности или берем из строки, но лучше парсить double
-                    double avg = Double.parseDouble(parts[2].replace(',', '.')); // Защита от локали
-                    list.add(new QueryRow(entry.getKey(), count, total, avg));
+                    double avg = Double.parseDouble(parts[2].replace(',', '.'));
+
+                    String example = (parts.length >= 4) ? parts[3] : entry.getKey();
+
+                    list.add(new QueryRow(entry.getKey(), count, total, avg, example));
                 }
             } catch (Exception e) {
-                // ignore invalid rows
+                // ignore
             }
         }
-        // Сортировка: Сначала по TotalTime (самые тяжелые), потом по Count
         list.sort(Comparator.comparingLong(QueryRow::totalTime).reversed());
         return list;
     }
@@ -136,10 +134,9 @@ public class JdbcProfilerScreen implements ScreenView {
         tg.putString(1, 4, "--------------------------------------------------------------------------------");
 
         int height = screen.getTerminalSize().getRows();
-        int visibleHeight = height - 6; // Заголовок (4) + Футер (1) + запас
+        int visibleHeight = height - 6;
         int startY = 5;
 
-        // Защита границ
         if (selectedRow >= rows.size()) selectedRow = Math.max(0, rows.size() - 1);
         if (scrollOffset > selectedRow) scrollOffset = selectedRow;
 
@@ -150,29 +147,37 @@ public class JdbcProfilerScreen implements ScreenView {
             QueryRow row = rows.get(index);
             String sql = row.sql();
 
-            // Обрезаем длинный SQL
+            // Обрезка для таблицы
             if (sql.length() > 43) sql = sql.substring(0, 40) + "...";
 
             String line = String.format("%-45s | %-8d | %-10d | %-8.1f",
                     sql, row.count(), row.totalTime(), row.avgTime());
 
-            // Подсветка курсора
+            // Подсветка курсора (белая полоса)
             if (index == selectedRow) {
                 tg.setBackgroundColor(TextColor.ANSI.WHITE);
                 tg.setForegroundColor(TextColor.ANSI.BLACK);
             } else {
                 tg.setBackgroundColor(TextColor.ANSI.DEFAULT);
-                // Красим медленные запросы
-                if (row.avgTime() > 100) tg.setForegroundColor(TextColor.ANSI.RED); // >100ms
-                else tg.setForegroundColor(TextColor.ANSI.GREEN);
+
+                if (row.avgTime() > 500) {
+                    // Очень медленно (> 300мс) -> Красный
+                    tg.setForegroundColor(TextColor.ANSI.RED);
+                } else if (row.avgTime() > 250) {
+                    // Средне (100-300мс) -> Желтый
+                    tg.setForegroundColor(TextColor.ANSI.YELLOW);
+                } else {
+                    // Быстро (< 100мс) -> Зеленый
+                    tg.setForegroundColor(TextColor.ANSI.GREEN);
+                }
             }
 
             tg.putString(1, startY + i, line);
         }
 
-        // Footer
         tg.setBackgroundColor(TextColor.ANSI.DEFAULT);
         tg.setForegroundColor(TextColor.ANSI.DEFAULT);
-        tg.putString(1, height - 1, String.format("[Esc] Back  [R] Reset  Row: %d/%d", selectedRow + 1, rows.size()));
+        // Добавил подсказку про Enter
+        tg.putString(1, height - 1, String.format("[Esc] Back  [R] Reset  [Enter] Full Query  Row: %d/%d", selectedRow + 1, rows.size()));
     }
 }
