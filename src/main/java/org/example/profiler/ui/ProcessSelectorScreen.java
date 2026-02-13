@@ -8,8 +8,6 @@ import com.googlecode.lanterna.screen.Screen;
 import com.sun.tools.attach.VirtualMachine;
 import com.sun.tools.attach.VirtualMachineDescriptor;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -19,7 +17,10 @@ public class ProcessSelectorScreen {
     private final Screen screen;
     private List<VirtualMachineDescriptor> allVms;
     private List<VirtualMachineDescriptor> displayedVms;
+
     private int selectedIndex = 0;
+    private int scrollOffset = 0; // 🔥 Смещение прокрутки
+
     private String filterText = "";
     private boolean isFiltering = false;
 
@@ -45,7 +46,6 @@ public class ProcessSelectorScreen {
             tg.putString(1, 4, " \\____|\\__,_/___|_|   |_|  \\___/|_| |_|_|\\___|_|   ");
 
             // --- 2. ВЕРСИЯ (Строка 5) ---
-            // Опускаем версию чуть ниже логотипа, без лишних надписей
             tg.setForegroundColor(TextColor.ANSI.YELLOW);
             tg.putString(18, 5, "(v1.0.0.RELEASE)");
 
@@ -60,35 +60,27 @@ public class ProcessSelectorScreen {
 
             // --- 4. СПИСОК ПРОЦЕССОВ (Строка 9+) ---
             int listStartRow = 9;
-            int visibleRows = height - listStartRow - 1;
+            int visibleRows = height - listStartRow - 1; // Сколько строк влезает
 
-            for (int i = 0; i < displayedVms.size(); i++) {
-                if (i >= visibleRows) break;
+            for (int i = 0; i < visibleRows; i++) {
+                int currentIndex = i + scrollOffset; // 🔥 Индекс с учетом скролла
+                if (currentIndex >= displayedVms.size()) break;
 
-                VirtualMachineDescriptor vm = displayedVms.get(i);
-                boolean isSelected = (i == selectedIndex);
+                VirtualMachineDescriptor vm = displayedVms.get(currentIndex);
+                boolean isSelected = (currentIndex == selectedIndex);
 
                 if (isSelected) {
-                    // Подсветка всей строки при выборе
                     tg.setBackgroundColor(TextColor.ANSI.WHITE);
                     tg.setForegroundColor(TextColor.ANSI.BLACK);
-
                     String line = String.format("  PID: %-7s |  %-40s", vm.id(), vm.displayName());
                     if (line.length() > width) line = line.substring(0, width - 1);
-                    tg.putString(0, listStartRow + i, line);
+                    tg.putString(0, listStartRow + i, String.format("%-" + width + "s", line));
                 } else {
-                    // Цветной вывод для обычных строк
                     tg.setBackgroundColor(TextColor.ANSI.DEFAULT);
-
-                    // 1. Рисуем "PID: 12345" (Синим)
                     tg.setForegroundColor(TextColor.ANSI.CYAN);
                     tg.putString(2, listStartRow + i, "PID: " + String.format("%-7s", vm.id()));
-
-                    // 2. Рисуем разделитель (Серым/Default)
                     tg.setForegroundColor(TextColor.ANSI.DEFAULT);
                     tg.putString(13, listStartRow + i, "|");
-
-                    // 3. Рисуем имя процесса (Зеленым)
                     tg.setForegroundColor(TextColor.ANSI.GREEN);
                     String name = vm.displayName();
                     if (name.length() > width - 17) name = name.substring(0, width - 20) + "...";
@@ -115,8 +107,24 @@ public class ProcessSelectorScreen {
                 continue;
             }
 
-            if (key.getKeyType() == KeyType.ArrowDown) { if (selectedIndex < displayedVms.size() - 1) selectedIndex++; }
-            else if (key.getKeyType() == KeyType.ArrowUp) { if (selectedIndex > 0) selectedIndex--; }
+            if (key.getKeyType() == KeyType.ArrowDown) {
+                if (selectedIndex < displayedVms.size() - 1) {
+                    selectedIndex++;
+                    // 🔥 Если курсор ушел за нижний край, двигаем скролл вниз
+                    if (selectedIndex >= scrollOffset + visibleRows) {
+                        scrollOffset++;
+                    }
+                }
+            }
+            else if (key.getKeyType() == KeyType.ArrowUp) {
+                if (selectedIndex > 0) {
+                    selectedIndex--;
+                    // 🔥 Если курсор ушел за верхний край, двигаем скролл вверх
+                    if (selectedIndex < scrollOffset) {
+                        scrollOffset--;
+                    }
+                }
+            }
             else if (key.getKeyType() == KeyType.Escape || (key.getCharacter() != null && Character.toLowerCase(key.getCharacter()) == 'q')) return;
             else if (key.getKeyType() == KeyType.Enter) {
                 if (!displayedVms.isEmpty()) {
@@ -149,5 +157,6 @@ public class ProcessSelectorScreen {
                     .collect(Collectors.toList());
         }
         selectedIndex = 0;
+        scrollOffset = 0;
     }
 }
