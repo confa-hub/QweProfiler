@@ -4,7 +4,54 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5a67c413-d012-4bc6-84ce-fc75d2209729" name="Changes" comment="" />
+    <list default="true" id="5a67c413-d012-4bc6-84ce-fc75d2209729" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/AppMain.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmAttachService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmMetadata.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmMetadataCollector.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/MetadataScreen.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/controllers/JvmSelectorScreen.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/core/AttachService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/core/CpuSampler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/core/JvmConnector.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/core/MetricsCollector.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/dto/JvmProcess.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/interfaces/ScreenController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/jmx/JvmMetricsCollector.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/model/CallTreeNode.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/model/GcStats.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/model/JvmSnapshot.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/model/ThreadMetric.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/CpuProfilerScreen.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/DashboardScreen.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/HeapHistogramScreen.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MemoryScreen.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MenuScreen.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ProcessSelectorScreen.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ProfilerApp.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ScreenView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/TextViewerScreen.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ThreadsScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/sonarlint/issuestore/f/6/f614a1b7687f7759e3ae530faef19675e50f808f" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/f/6/f614a1b7687f7759e3ae530faef19675e50f808f" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/AppMain.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/GcStats.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/JvmAttachService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/JvmMetadata.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/JvmMetadataCollector.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/JvmMetricsFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmMetricsFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/JvmSnapshot.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/MetadataScreen.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/controllers/JvmSelectorScreen.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/dto/JvmProcess.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/interfaces/ScreenController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/quarkus/jmx/JvmMetricsCollector.java" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -15,12 +62,36 @@
       <ProjectState />
     </projectState>
   </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="QweProfiler" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 6
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
   <component name="ProjectId" id="38FYidNmhv701AQFOeyR3knsfRv" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
@@ -29,10 +100,32 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Gradle.QweProfiler [:ProfilerApp.main()].executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration name="ProfilerApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.example.profiler.ui.ProfilerApp" />
+      <module name="QweProfiler.main" />
+      <option name="VM_PARAMETERS" value="--add-opens jdk.attach/sun.tools.attach=ALL-UNNAMED" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.profiler.ui.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.ProfilerApp" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -42,6 +135,16 @@
       <option name="presentableId" value="Default" />
       <updated>1768396923212</updated>
       <workItem from="1768396924413" duration="11000" />
+      <workItem from="1768506600572" duration="1051000" />
+      <workItem from="1769146002402" duration="1197000" />
+      <workItem from="1769364923204" duration="593000" />
+      <workItem from="1769444870502" duration="2000" />
+      <workItem from="1769486041269" duration="596000" />
+      <workItem from="1769573904302" duration="774000" />
+      <workItem from="1769593577729" duration="1062000" />
+      <workItem from="1769738019933" duration="597000" />
+      <workItem from="1769748849347" duration="598000" />
+      <workItem from="1770968936990" duration="7607000" />
     </task>
     <servers />
   </component>
