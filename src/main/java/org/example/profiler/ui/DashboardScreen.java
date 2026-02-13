@@ -37,44 +37,58 @@ public class DashboardScreen {
                     mbsc, ManagementFactory.RUNTIME_MXBEAN_NAME, RuntimeMXBean.class);
 
             List<String> jvmArgs = runtimeBean.getInputArguments();
+
+            JvmSnapshot snapshot = collector.capture(); // Первый сбор данных
             boolean running = true;
+            long lastDataUpdate = System.currentTimeMillis();
 
             while (running) {
-                long startTime = System.currentTimeMillis();
-                JvmSnapshot snapshot = collector.capture();
-
+                // 1. Мгновенная отрисовка (рисуем то, что есть в памяти)
                 draw(snapshot, runtimeBean, jvmArgs);
                 screen.refresh();
 
-                // Обработка ввода с учетом навигации
-                while (System.currentTimeMillis() - startTime < 1000) {
-                    KeyStroke key = screen.pollInput();
+                // 2. Быстрый цикл опроса ввода (на 1 секунду)
+                long waitStart = System.currentTimeMillis();
+                while (System.currentTimeMillis() - waitStart < 1000) {
+                    KeyStroke key = screen.pollInput(); // Опрашиваем мгновенно
+
                     if (key != null) {
                         if (key.getKeyType() == KeyType.Escape || (key.getCharacter() != null && key.getCharacter() == 'q')) {
                             running = false;
                             break;
                         }
 
-                        // Логика перемещения по списку
-                        int visibleRows = screen.getTerminalSize().getRows() - 15; // Примерное место под список
+                        // Обработка стрелок
+                        boolean selectionChanged = false;
+                        int visibleRows = screen.getTerminalSize().getRows() - 15;
+
                         if (key.getKeyType() == KeyType.ArrowDown) {
                             if (selectedArgIndex < jvmArgs.size() - 1) {
                                 selectedArgIndex++;
-                                if (selectedArgIndex >= argScrollOffset + visibleRows) {
-                                    argScrollOffset++;
-                                }
+                                if (selectedArgIndex >= argScrollOffset + visibleRows) argScrollOffset++;
+                                selectionChanged = true;
                             }
                         } else if (key.getKeyType() == KeyType.ArrowUp) {
                             if (selectedArgIndex > 0) {
                                 selectedArgIndex--;
-                                if (selectedArgIndex < argScrollOffset) {
-                                    argScrollOffset--;
-                                }
+                                if (selectedArgIndex < argScrollOffset) argScrollOffset--;
+                                selectionChanged = true;
                             }
                         }
+
+                        // Todo ГЛАВНЫЙ СЕКРЕТ: Если нажали кнопку, перерисовываем экран СРАЗУ
+                        if (selectionChanged) {
+                            draw(snapshot, runtimeBean, jvmArgs);
+                            screen.refresh();
+                        }
                     }
-                    Thread.sleep(50);
+                    Thread.sleep(10); // Опрос каждые 10мс — это очень быстро для глаза
                 }
+
+                if (!running) break;
+
+                // 3. Обновляем тяжелые данные только раз в секунду
+                snapshot = collector.capture();
             }
         } catch (Exception e) {
             showError(e.getMessage());
