@@ -99,3 +99,5 @@ e
 5src/main/java/org/example/profiler/model/GcStats.java,0\6\063e104d8190537ff820ce12c1373244429104ad
 S
 #.idea/sonarlint/issuestore/index.pb,9\f\9fe84ebb15faf917b7def6236dba604453cc61e0
+m
+=src/main/java/org/example/profiler/ui/JdbcProfilerScreen.java,9\7\97c1a46ca1cd390b478ae34a3fb9035fd6efb582

@@ -18,16 +18,18 @@ public class CpuProfilerScreen implements ScreenView {
     private final Screen screen;
     private final String pid;
 
-    // Состояние навигации
+    // Состояние
     private int selectedRow = 0;
     private int scrollOffset = 0;
+
+    // 🔥 НОВЫЙ ФЛАГ: Показывать ли системные потоки
+    private boolean showSystem = false;
 
     public CpuProfilerScreen(Screen screen, String pid) {
         this.screen = screen;
         this.pid = pid;
     }
 
-    // Вспомогательный класс для отрисовки
     private record VisualRow(CallTreeNode node, int depth, String text, TextColor color) {}
 
     @Override
@@ -37,26 +39,22 @@ public class CpuProfilerScreen implements ScreenView {
         screen.refresh();
 
         try (JMXConnector connector = JvmConnector.connect(pid)) {
-            // 1. Запуск сэмплера
             CpuSampler sampler = new CpuSampler(connector.getMBeanServerConnection());
             sampler.start();
 
             boolean running = true;
             while (running) {
-                // Подготовка данных
                 CallTreeNode root = sampler.getRootNode();
                 List<VisualRow> rows = new ArrayList<>();
 
-                // Генерируем плоский список строк для отрисовки
                 synchronized (root) {
                     buildVisualList(rows, root.getChildren(), 0, root.getTotalSamples());
                 }
 
-                // Отрисовка
                 drawUI(rows, sampler.getTotalSampleCount());
                 screen.refresh();
 
-                // Обработка ввода (Non-blocking)
+                // Input loop
                 long startLoop = System.currentTimeMillis();
                 while (System.currentTimeMillis() - startLoop < 500) {
                     KeyStroke key = screen.pollInput();
@@ -64,24 +62,27 @@ public class CpuProfilerScreen implements ScreenView {
                         if (key.getKeyType() == KeyType.Escape || (key.getCharacter() != null && key.getCharacter() == 'q')) {
                             running = false;
                             break;
-                        }
-                        else if (key.getCharacter() != null && (key.getCharacter() == 'r' || key.getCharacter() == 'R')) {
+                        } else if (key.getCharacter() != null && (key.getCharacter() == 'r' || key.getCharacter() == 'R')) {
                             sampler.reset();
                             selectedRow = 0;
                             scrollOffset = 0;
                         }
-                        // --- НАВИГАЦИЯ ---
+                        // 🔥 НОВАЯ КНОПКА [S]
+                        else if (key.getCharacter() != null && (key.getCharacter() == 's' || key.getCharacter() == 'S')) {
+                            showSystem = !showSystem; // Переключаем режим
+                            // Сбрасываем выделение, так как список изменится
+                            selectedRow = 0;
+                            scrollOffset = 0;
+                        }
+                        // Навигация
                         else if (key.getKeyType() == KeyType.ArrowDown) {
                             if (selectedRow < rows.size() - 1) selectedRow++;
-                            // Скроллим вниз, если курсор ушел за экран
                             int visibleRows = screen.getTerminalSize().getRows() - 5;
                             if (selectedRow >= scrollOffset + visibleRows) {
                                 scrollOffset = selectedRow - visibleRows + 1;
                             }
-                        }
-                        else if (key.getKeyType() == KeyType.ArrowUp) {
+                        } else if (key.getKeyType() == KeyType.ArrowUp) {
                             if (selectedRow > 0) selectedRow--;
-                            // Скроллим вверх
                             if (selectedRow < scrollOffset) {
                                 scrollOffset = selectedRow;
                             }
@@ -90,28 +91,38 @@ public class CpuProfilerScreen implements ScreenView {
                     Thread.sleep(20);
                 }
             }
-
-            // Остановка
             sampler.stop();
             sampler.join();
         }
     }
 
-    // Рекурсивно превращает дерево в список строк
     private void buildVisualList(List<VisualRow> rows, List<CallTreeNode> nodes, int depth, long rootTotal) {
+        // Если режим Show System включен, показываем всё (порог 0).
+        // Если выключен — скрываем совсем мелкий шум (< 0.1%)
+        double threshold = showSystem ? 0.0 : 0.1;
+
         for (CallTreeNode node : nodes) {
             double percent = 0;
             if (rootTotal > 0) {
                 percent = (double) node.getTotalSamples() / rootTotal * 100.0;
             }
 
-            // Фильтр мелочи (< 0.5%), чтобы не засорять список
-            if (percent < 0.5) continue;
+            // 1. Проверка порога
+            if (percent < threshold) continue;
+
+            // Предварительная очистка имени для корректной проверки фильтров
+            String rawClassName = node.getClassName();
+            if (rawClassName.startsWith("java.base/")) rawClassName = rawClassName.replace("java.base/", "");
+
+            // 2. Фильтрация системных пакетов (если не включен режим Show System)
+            if (!showSystem && isNoise(rawClassName)) {
+                continue;
+            }
 
             long estimatedTimeMs = node.getTotalSamples() * CpuSampler.SAMPLE_INTERVAL_MS;
 
             String indent = " ".repeat(depth * 2);
-            String name = formatClassName(node.getClassName());
+            String name = formatClassName(node.getClassName()); // Форматируем для красоты
 
             String text = String.format("%s[%5.1f%% | %5d ms] %s.%s()",
                     indent, percent, estimatedTimeMs, name, node.getMethodName());
@@ -119,14 +130,25 @@ public class CpuProfilerScreen implements ScreenView {
             TextColor color;
             if (percent > 50) color = TextColor.ANSI.RED;
             else if (percent > 20) color = TextColor.ANSI.YELLOW;
-            else if (percent > 5) color = TextColor.ANSI.CYAN;
+            else if (percent > 10) color = TextColor.ANSI.CYAN; // Чуть изменил цвета для наглядности
             else color = TextColor.ANSI.GREEN;
 
             rows.add(new VisualRow(node, depth, text, color));
 
-            // Рекурсия
             buildVisualList(rows, node.getChildren(), depth + 1, rootTotal);
         }
+    }
+
+    private boolean isNoise(String className) {
+        // Важно: сюда должен приходить className уже без "java.base/"
+        return className.startsWith("sun.nio.") ||
+                className.startsWith("java.net.Socket") ||       // Скрываем сокеты, но оставляем остальной net
+                className.startsWith("java.io.") ||
+                className.startsWith("javax.management.") ||
+                className.startsWith("sun.rmi.") ||
+                className.startsWith("jdk.internal.") ||
+                className.startsWith("java.lang.ref.Reference") || // Только Reference Handler
+                className.startsWith("java.util.concurrent.locks"); // Скрываем внутренности локов, но не пулов
     }
 
     private void drawUI(List<VisualRow> rows, long totalSamples) {
@@ -134,15 +156,12 @@ public class CpuProfilerScreen implements ScreenView {
         TextGraphics tg = screen.newTextGraphics();
         int height = screen.getTerminalSize().getRows();
 
-        // Header
-        tg.putString(1, 1, "CPU SAMPLING - " + totalSamples + " samples. (Arrows to move, R to Reset)");
+        tg.putString(1, 1, "CPU SAMPLING - " + totalSamples + " samples.");
         tg.putString(1, 2, "----------------------------------------------------------------");
 
-        // Viewport (область просмотра)
         int startY = 3;
-        int visibleHeight = height - 5; // Оставляем место под футер
+        int visibleHeight = height - 5;
 
-        // Защита от вылета индекса, если список уменьшился после Reset
         if (selectedRow >= rows.size()) selectedRow = Math.max(0, rows.size() - 1);
         if (scrollOffset > selectedRow) scrollOffset = selectedRow;
 
@@ -152,7 +171,6 @@ public class CpuProfilerScreen implements ScreenView {
 
             VisualRow row = rows.get(dataIndex);
 
-            // Логика выделения строки (Highlight)
             if (dataIndex == selectedRow) {
                 tg.setBackgroundColor(TextColor.ANSI.WHITE);
                 tg.setForegroundColor(TextColor.ANSI.BLACK);
@@ -167,7 +185,12 @@ public class CpuProfilerScreen implements ScreenView {
         // Footer
         tg.setBackgroundColor(TextColor.ANSI.DEFAULT);
         tg.setForegroundColor(TextColor.ANSI.DEFAULT);
-        tg.putString(1, height - 1, String.format("[Esc] Back  [R] Reset  Row: %d/%d", selectedRow + 1, rows.size()));
+
+        // 🔥 Обновляем подсказку в зависимости от режима
+        String filterStatus = showSystem ? "[S] Hide System" : "[S] Show System";
+
+        tg.putString(1, height - 1, String.format("[Esc] Back  [R] Reset  %s  Row: %d/%d",
+                filterStatus, selectedRow + 1, rows.size()));
     }
 
     private String formatClassName(String name) {

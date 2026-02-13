@@ -19,9 +19,10 @@ public class MenuScreen implements ScreenView {
             "1. Dashboard (General Info)",
             "2. Threads (Manage & Monitor)",
             "3. Memory (Pools & Details)",
-            "4. CPU Profiler (Sampling Tree)", // <--- Вставляем
-            "5. Heap Histogram (Top Classes)",
-            "6. Back to Process List"
+            "4. CPU Profiler (Sampling Tree)",
+            "5. JDBC Monitor (SQL Stats)",   // <--- Новое
+            "6. Heap Histogram (Top Classes)",
+            "7. Back to Process List"
     );
     private int selectedIndex = 0;
 
@@ -74,9 +75,10 @@ public class MenuScreen implements ScreenView {
             case 0 -> new DashboardScreen(screen, pid, displayName).show();
             case 1 -> new ThreadsScreen(screen, pid).show();
             case 2 -> new MemoryScreen(screen, pid).show();
-            case 3 -> new CpuProfilerScreen(screen, pid).show(); // НОВОЕ
-            case 4 -> new HeapHistogramScreen(screen, pid).show();
-            case 5 -> { /* Exit */ }
+            case 3 -> new CpuProfilerScreen(screen, pid).show();
+            case 4 -> new JdbcProfilerScreen(screen, pid).show(); // <--- Новое
+            case 5 -> new HeapHistogramScreen(screen, pid).show();
+            case 6 -> { /* Exit */ }
         }
         // После возврата из под-экрана экран меню перерисуется
     }
