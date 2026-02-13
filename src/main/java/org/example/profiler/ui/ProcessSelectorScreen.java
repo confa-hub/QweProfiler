@@ -8,59 +8,146 @@ import com.googlecode.lanterna.screen.Screen;
 import com.sun.tools.attach.VirtualMachine;
 import com.sun.tools.attach.VirtualMachineDescriptor;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class ProcessSelectorScreen {
 
     private final Screen screen;
-    private List<VirtualMachineDescriptor> vms;
+    private List<VirtualMachineDescriptor> allVms;
+    private List<VirtualMachineDescriptor> displayedVms;
     private int selectedIndex = 0;
+    private String filterText = "";
+    private boolean isFiltering = false;
 
     public ProcessSelectorScreen(Screen screen) {
         this.screen = screen;
     }
 
     public void show() throws Exception {
-        // Загружаем список процессов
-        vms = VirtualMachine.list();
+        refreshList();
 
         while (true) {
             screen.clear();
             TextGraphics tg = screen.newTextGraphics();
-            tg.putString(1, 1, "Java Profiler - Select PID (Arrows to move, Enter to select, Q to quit)");
+            int width = screen.getTerminalSize().getColumns();
+            int height = screen.getTerminalSize().getRows();
 
-            for (int i = 0; i < vms.size(); i++) {
-                String line = String.format("%-6s %s", vms.get(i).id(), vms.get(i).displayName());
+            // --- 1. ЛОГОТИП (Строки 0-4) ---
+            tg.setForegroundColor(TextColor.ANSI.GREEN);
+            tg.putString(1, 0, "  ____           ____             __ _ _           ");
+            tg.putString(1, 1, " / ___| __ _ ___|  _ \\ _ __ ___  / _(_) | ___ _ __ ");
+            tg.putString(1, 2, "| |  _ / _` |_  / |_) | '__/ _ \\| |_| | |/ _ \\ '__|");
+            tg.putString(1, 3, "| |_| | (_| |/ /|  __/| | | (_) |  _| | |  __/ |   ");
+            tg.putString(1, 4, " \\____|\\__,_/___|_|   |_|  \\___/|_| |_|_|\\___|_|   ");
 
-                if (i == selectedIndex) {
-                    tg.setBackgroundColor(TextColor.ANSI.BLUE);
-                    tg.setForegroundColor(TextColor.ANSI.WHITE);
-                } else {
-                    tg.setBackgroundColor(TextColor.ANSI.DEFAULT);
-                    tg.setForegroundColor(TextColor.ANSI.GREEN);
-                }
-                tg.putString(1, 3 + i, line);
+            // --- 2. ВЕРСИЯ (Строка 5) ---
+            // Опускаем версию чуть ниже логотипа, без лишних надписей
+            tg.setForegroundColor(TextColor.ANSI.YELLOW);
+            tg.putString(18, 5, "(v1.0.0.RELEASE)");
+
+            // --- 3. СТРОКА СОСТОЯНИЯ (Строка 7) ---
+            if (isFiltering) {
+                tg.setForegroundColor(TextColor.ANSI.CYAN);
+                tg.putString(2, 7, "» SEARCH: " + filterText.toUpperCase() + "_");
+            } else {
+                tg.setForegroundColor(TextColor.ANSI.DEFAULT);
+                tg.putString(2, 7, "» Ready: " + allVms.size() + " processes found.");
             }
+
+            // --- 4. СПИСОК ПРОЦЕССОВ (Строка 9+) ---
+            int listStartRow = 9;
+            int visibleRows = height - listStartRow - 1;
+
+            for (int i = 0; i < displayedVms.size(); i++) {
+                if (i >= visibleRows) break;
+
+                VirtualMachineDescriptor vm = displayedVms.get(i);
+                boolean isSelected = (i == selectedIndex);
+
+                if (isSelected) {
+                    // Подсветка всей строки при выборе
+                    tg.setBackgroundColor(TextColor.ANSI.WHITE);
+                    tg.setForegroundColor(TextColor.ANSI.BLACK);
+
+                    String line = String.format("  PID: %-7s |  %-40s", vm.id(), vm.displayName());
+                    if (line.length() > width) line = line.substring(0, width - 1);
+                    tg.putString(0, listStartRow + i, line);
+                } else {
+                    // Цветной вывод для обычных строк
+                    tg.setBackgroundColor(TextColor.ANSI.DEFAULT);
+
+                    // 1. Рисуем "PID: 12345" (Синим)
+                    tg.setForegroundColor(TextColor.ANSI.CYAN);
+                    tg.putString(2, listStartRow + i, "PID: " + String.format("%-7s", vm.id()));
+
+                    // 2. Рисуем разделитель (Серым/Default)
+                    tg.setForegroundColor(TextColor.ANSI.DEFAULT);
+                    tg.putString(13, listStartRow + i, "|");
+
+                    // 3. Рисуем имя процесса (Зеленым)
+                    tg.setForegroundColor(TextColor.ANSI.GREEN);
+                    String name = vm.displayName();
+                    if (name.length() > width - 17) name = name.substring(0, width - 20) + "...";
+                    tg.putString(16, listStartRow + i, name);
+                }
+            }
+
+            // --- 5. FOOTER ---
+            tg.setBackgroundColor(TextColor.ANSI.DEFAULT);
+            tg.setForegroundColor(TextColor.ANSI.YELLOW);
+            String help = isFiltering ? " [ENTER] Confirm  [ESC] Cancel " : " [/] Find  [R] Refresh  [Q] Quit ";
+            tg.putString(0, height - 1, String.format("%" + width + "s", help));
 
             screen.refresh();
 
-            KeyStroke key = screen.readInput(); // Блокирующее ожидание ввода
+            // --- ОБРАБОТКА ВВОДА ---
+            KeyStroke key = screen.readInput();
+            if (isFiltering) {
+                if (key.getKeyType() == KeyType.Enter) { isFiltering = false; applyFilter(); }
+                else if (key.getKeyType() == KeyType.Escape) { isFiltering = false; filterText = ""; applyFilter(); }
+                else if (key.getKeyType() == KeyType.Backspace) {
+                    if (filterText.length() > 0) { filterText = filterText.substring(0, filterText.length() - 1); applyFilter(); }
+                } else if (key.getCharacter() != null) { filterText += key.getCharacter(); applyFilter(); }
+                continue;
+            }
 
-            if (key.getKeyType() == KeyType.ArrowDown && selectedIndex < vms.size() - 1) {
-                selectedIndex++;
-            } else if (key.getKeyType() == KeyType.ArrowUp && selectedIndex > 0) {
-                selectedIndex--;
-            } else if (key.getKeyType() == KeyType.Escape || (key.getCharacter() != null && key.getCharacter() == 'q')) {
-                return; // Выход
-            } else if (key.getKeyType() == KeyType.Enter) {
-                VirtualMachineDescriptor selectedVm = vms.get(selectedIndex);
-                // Переходим на экран дашборда
-                // Переходим в ГЛАВНОЕ МЕНЮ
-                new MenuScreen(screen, selectedVm.id(), selectedVm.displayName()).show();
-                // Когда вернемся из дашборда, обновим список процессов
-                vms = VirtualMachine.list();
-                selectedIndex = 0;
+            if (key.getKeyType() == KeyType.ArrowDown) { if (selectedIndex < displayedVms.size() - 1) selectedIndex++; }
+            else if (key.getKeyType() == KeyType.ArrowUp) { if (selectedIndex > 0) selectedIndex--; }
+            else if (key.getKeyType() == KeyType.Escape || (key.getCharacter() != null && Character.toLowerCase(key.getCharacter()) == 'q')) return;
+            else if (key.getKeyType() == KeyType.Enter) {
+                if (!displayedVms.isEmpty()) {
+                    VirtualMachineDescriptor selectedVm = displayedVms.get(selectedIndex);
+                    new MenuScreen(screen, selectedVm.id(), selectedVm.displayName()).show();
+                    refreshList();
+                }
+            } else if (key.getCharacter() != null) {
+                char c = Character.toLowerCase(key.getCharacter());
+                if (c == '/') isFiltering = true;
+                else if (c == 'r') refreshList();
             }
         }
+    }
+
+    private void refreshList() {
+        allVms = VirtualMachine.list();
+        filterText = "";
+        applyFilter();
+    }
+
+    private void applyFilter() {
+        if (filterText.isEmpty()) {
+            displayedVms = new ArrayList<>(allVms);
+        } else {
+            boolean isNumeric = filterText.matches("\\d+");
+            String lowerFilter = filterText.toLowerCase();
+            displayedVms = allVms.stream()
+                    .filter(vm -> isNumeric ? vm.id().contains(filterText) : vm.displayName().toLowerCase().contains(lowerFilter))
+                    .collect(Collectors.toList());
+        }
+        selectedIndex = 0;
     }
 }
