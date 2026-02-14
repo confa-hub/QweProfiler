@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5a67c413-d012-4bc6-84ce-fc75d2209729" name="Changes" comment="DashboardScreen улучшенная версия">
+    <list default="true" id="5a67c413-d012-4bc6-84ce-fc75d2209729" name="Changes" comment="ThreadsScreen улучшенная версия">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ThreadsScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ThreadsScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/JdbcProfilerScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/JdbcProfilerScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MBeansBrowserScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MBeansBrowserScreen.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -102,7 +103,8 @@
       <workItem from="1769738019933" duration="597000" />
       <workItem from="1769748849347" duration="598000" />
       <workItem from="1770968936990" duration="21577000" />
-      <workItem from="1770999423034" duration="3926000" />
+      <workItem from="1770999423034" duration="6811000" />
+      <workItem from="1771082949687" duration="1080000" />
     </task>
     <task id="LOCAL-00001" summary="Реализована работа с Cpu и Memory">
       <option name="closed" value="true" />
@@ -160,7 +162,15 @@
       <option name="project" value="LOCAL" />
       <updated>1771002091602</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="ThreadsScreen улучшенная версия">
+      <option name="closed" value="true" />
+      <created>1771005065791</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1771005065791</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -180,6 +190,7 @@
     <MESSAGE value="Реализована работа с сырой релиз" />
     <MESSAGE value="Рабочая версия" />
     <MESSAGE value="DashboardScreen улучшенная версия" />
-    <option name="LAST_COMMIT_MESSAGE" value="DashboardScreen улучшенная версия" />
+    <MESSAGE value="ThreadsScreen улучшенная версия" />
+    <option name="LAST_COMMIT_MESSAGE" value="ThreadsScreen улучшенная версия" />
   </component>
 </project>
