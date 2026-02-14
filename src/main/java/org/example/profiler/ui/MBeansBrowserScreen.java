@@ -172,12 +172,14 @@ public class MBeansBrowserScreen implements ScreenView {
             else if (currentMode == ViewMode.INSIDE_BEAN) {
                 // Если нажали на атрибут
                 if (selectedRow < attributes.size()) {
-                    MBeanAttributeInfo attr = attributes.get(selectedRow);
                     // TODO: Вызов окна редактирования атрибута (пока просто читаем)
-                    if (attr.isWritable()) {
-                        statusMessage = "Editing not fully implemented in this stub.";
-                    } else {
-                        statusMessage = "Attribute is Read-Only.";
+                    if (selectedRow < attributes.size()) {
+                        MBeanAttributeInfo attr = attributes.get(selectedRow);
+                        if (attr.isWritable()) {
+                            editAttribute(mbsc, attr);
+                        } else {
+                            statusMessage = "Attribute is Read-Only.";
+                        }
                     }
                 }
                 // Если нажали на операцию (метод)
@@ -265,7 +267,7 @@ public class MBeansBrowserScreen implements ScreenView {
         // --- FOOTER ---
         tg.setBackgroundColor(TextColor.ANSI.DEFAULT);
         if (!statusMessage.isEmpty()) {
-            tg.setForegroundColor(TextColor.ANSI.RED);
+            tg.setForegroundColor(TextColor.ANSI.BLUE);
             tg.putString(0, height - 1, String.format("%-" + width + "s", " " + statusMessage));
         } else {
             tg.setForegroundColor(TextColor.ANSI.YELLOW);
@@ -281,7 +283,37 @@ public class MBeansBrowserScreen implements ScreenView {
             case INSIDE_BEAN -> attributes.size() + operations.size();
         };
     }
+    private void editAttribute(MBeanServerConnection mbsc, MBeanAttributeInfo attr) {
+        try {
+            // Получаем текущее значение
+            Object currentValue = mbsc.getAttribute(selectedBean, attr.getName());
 
+            // Вызываем твое всплывающее окно
+            String input = InputWindow.show(screen,
+                    "Edit: " + attr.getName() + " (" + attr.getType() + ")",
+                    "Current: " + currentValue);
+
+            // Если пользователь ввел данные и нажал Enter
+            if (input != null && !input.isEmpty()) {
+                Object newValue = parseValue(attr.getType(), input);
+                mbsc.setAttribute(selectedBean, new Attribute(attr.getName(), newValue));
+                statusMessage = "Success! Value updated to: " + newValue;
+            }
+        } catch (Exception e) {
+            statusMessage = "Error updating: " + e.getMessage();
+        }
+    }
+
+    private Object parseValue(String type, String input) {
+        return switch (type) {
+            case "int", "java.lang.Integer" -> Integer.parseInt(input);
+            case "long", "java.lang.Long" -> Long.parseLong(input);
+            case "boolean", "java.lang.Boolean" -> Boolean.parseBoolean(input);
+            case "double", "java.lang.Double" -> Double.parseDouble(input);
+            case "java.lang.String" -> input;
+            default -> throw new IllegalArgumentException("Unsupported type: " + type);
+        };
+    }
     private String formatAttributeRow(MBeanServerConnection mbsc, MBeanAttributeInfo attr, boolean isSelected) {
         String valStr = "...";
         try {
