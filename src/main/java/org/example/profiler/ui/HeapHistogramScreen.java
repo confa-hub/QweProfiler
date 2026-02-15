@@ -23,6 +23,10 @@ public class HeapHistogramScreen {
     private String filterText = "";
     private boolean isFiltering = false;
 
+    // 🔥 НОВОЕ: Перечисление для режима сортировки
+    private enum SortMode { BYTES_DESC, INSTANCES_DESC }
+    private SortMode currentSort = SortMode.BYTES_DESC;
+
     private List<AttachService.ClassRecord> allRecords = new ArrayList<>();
     private List<AttachService.ClassRecord> displayedRecords = new ArrayList<>();
 
@@ -38,7 +42,7 @@ public class HeapHistogramScreen {
             drawUI();
             screen.refresh();
 
-            KeyStroke key = screen.readInput(); // Здесь readInput норм, так как данные статические
+            KeyStroke key = screen.readInput();
 
             if (isFiltering) {
                 if (key.getKeyType() == KeyType.Enter || key.getKeyType() == KeyType.Escape) {
@@ -52,13 +56,19 @@ public class HeapHistogramScreen {
                 continue;
             }
 
-            if (key.getKeyType() == KeyType.Escape || (key.getCharacter() != null && key.getCharacter() == 'q')) {
+            if (key.getKeyType() == KeyType.Escape || (key.getCharacter() != null && Character.toLowerCase(key.getCharacter()) == 'q')) {
                 break;
             } else if (key.getCharacter() != null && Character.toLowerCase(key.getCharacter()) == 'u') {
-                humanReadableBytes = !humanReadableBytes; // Переключаем формат
+                humanReadableBytes = !humanReadableBytes;
             } else if (key.getCharacter() != null && Character.toLowerCase(key.getCharacter()) == 'r') {
-                loadData(); // Перезагружаем гистограмму
-            } else if (key.getCharacter() != null && key.getCharacter() == '/') {
+                loadData();
+            }
+            // 🔥 НОВОЕ: Обработка кнопки S для сортировки
+            else if (key.getCharacter() != null && Character.toLowerCase(key.getCharacter()) == 's') {
+                currentSort = (currentSort == SortMode.BYTES_DESC) ? SortMode.INSTANCES_DESC : SortMode.BYTES_DESC;
+                applyFilter(); // Пересортировываем список
+            }
+            else if (key.getCharacter() != null && key.getCharacter() == '/') {
                 isFiltering = true;
             } else if (key.getKeyType() == KeyType.ArrowDown) {
                 if (selectedRow < displayedRecords.size() - 1) selectedRow++;
@@ -82,14 +92,26 @@ public class HeapHistogramScreen {
     }
 
     private void applyFilter() {
+        List<AttachService.ClassRecord> temp;
+
+        // 1. Фильтрация
         if (filterText.isEmpty()) {
-            displayedRecords = new ArrayList<>(allRecords);
+            temp = new ArrayList<>(allRecords);
         } else {
             String f = filterText.toLowerCase();
-            displayedRecords = allRecords.stream()
+            temp = allRecords.stream()
                     .filter(r -> demangle(r.className()).toLowerCase().contains(f))
                     .collect(Collectors.toList());
         }
+
+        // 2. 🔥 НОВОЕ: Применение сортировки
+        if (currentSort == SortMode.BYTES_DESC) {
+            temp.sort((a, b) -> Long.compare(b.bytes(), a.bytes()));
+        } else {
+            temp.sort((a, b) -> Long.compare(b.instances(), a.instances()));
+        }
+
+        displayedRecords = temp;
         selectedRow = 0;
         scrollOffset = 0;
     }
@@ -112,14 +134,20 @@ public class HeapHistogramScreen {
         // --- ТАБЛИЦА (Шапка) ---
         int headerRow = 4;
         tg.setForegroundColor(TextColor.ANSI.YELLOW);
-        tg.putString(1, headerRow, String.format("%-6s %-12s %-12s %s", "RANK", "INSTANCES", humanReadableBytes ? "SIZE" : "BYTES", "CLASS NAME"));
+
+        // 🔥 Динамические заголовки с индикатором [↓]
+        String instHdr = currentSort == SortMode.INSTANCES_DESC ? "INSTANCES[↓]" : "INSTANCES";
+        String bytesHdr = humanReadableBytes ? "SIZE" : "BYTES";
+        if (currentSort == SortMode.BYTES_DESC) bytesHdr += "[↓]";
+
+        // Я увеличил ширину колонок до 15 символов, чтобы влезли маркеры сортировки и большие числа
+        tg.putString(1, headerRow, String.format("%-6s %-15s %-15s %s", "RANK", instHdr, bytesHdr, "CLASS NAME"));
         tg.putString(1, headerRow + 1, "-".repeat(width - 2));
 
         // --- ТАБЛИЦА (Тело) ---
         int listStart = headerRow + 2;
         int visibleRows = height - listStart - 1;
 
-        // Скроллинг
         if (selectedRow >= scrollOffset + visibleRows) scrollOffset = selectedRow - visibleRows + 1;
         if (selectedRow < scrollOffset) scrollOffset = selectedRow;
 
@@ -139,16 +167,15 @@ public class HeapHistogramScreen {
             String bytesStr = formatBytes(r.bytes(), humanReadableBytes);
             String className = demangle(r.className());
 
-            String line = String.format("%-6d %-12s %-12s %s", r.rank(), instancesStr, bytesStr, className);
+            // 🔥 Rank теперь вычисляется на лету (idx + 1), чтобы при сортировке по Instances он шел по порядку (1, 2, 3...)
+            String line = String.format("%-6d %-15s %-15s %s", (idx + 1), instancesStr, bytesStr, className);
             if (line.length() > width - 2) line = line.substring(0, width - 4) + "...";
 
-            // Раскраска
             if (idx == selectedRow) {
                 tg.setBackgroundColor(TextColor.ANSI.WHITE);
                 tg.setForegroundColor(TextColor.ANSI.BLACK);
             } else {
                 tg.setBackgroundColor(TextColor.ANSI.DEFAULT);
-                // Подсветка "пожирателей памяти" (> 50MB красным, > 10MB желтым)
                 if (r.bytes() > 50 * 1024 * 1024) tg.setForegroundColor(TextColor.ANSI.RED);
                 else if (r.bytes() > 10 * 1024 * 1024) tg.setForegroundColor(TextColor.ANSI.YELLOW);
                 else tg.setForegroundColor(TextColor.ANSI.GREEN);
@@ -160,11 +187,11 @@ public class HeapHistogramScreen {
         // --- FOOTER ---
         tg.setBackgroundColor(TextColor.ANSI.DEFAULT);
         tg.setForegroundColor(TextColor.ANSI.YELLOW);
-        String help = isFiltering ? " [Enter] Apply Search  [Esc] Cancel " : " [/] Search  [U] Toggle Units (KB/MB)  [R] Refresh  [Q/Esc] Back ";
+        // 🔥 Добавлена подсказка для кнопки [S]
+        String help = isFiltering ? " [Enter] Apply Search  [Esc] Cancel " : " [/] Search  [U] Units  [S] Sort  [R] Refresh  [Q] Back ";
         tg.putString(0, height - 1, String.format("%-" + width + "s", help));
     }
 
-    // --- МАГИЯ 1: Перевод в мегабайты ---
     private String formatBytes(long bytes, boolean humanReadable) {
         if (!humanReadable) return String.format("%,d", bytes);
         if (bytes < 1024) return bytes + " B";
@@ -173,16 +200,12 @@ public class HeapHistogramScreen {
         return String.format("%.1f GB", bytes / (1024.0 * 1024.0 * 1024.0));
     }
 
-    // --- МАГИЯ 2: Перевод JVM сигнатур в нормальный Java код ---
     private String demangle(String className) {
         if (!className.startsWith("[")) return className;
-
         int arrayDepth = 0;
         while (arrayDepth < className.length() && className.charAt(arrayDepth) == '[') arrayDepth++;
-
         String type = className.substring(arrayDepth);
         String brackets = "[]".repeat(arrayDepth);
-
         return switch (type) {
             case "B" -> "byte" + brackets;
             case "C" -> "char" + brackets;
