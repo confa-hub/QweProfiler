@@ -23,7 +23,7 @@ public class HeapHistogramScreen {
     private String filterText = "";
     private boolean isFiltering = false;
 
-    // 🔥 НОВОЕ: Перечисление для режима сортировки
+    // Перечисление для режима сортировки
     private enum SortMode { BYTES_DESC, INSTANCES_DESC }
     private SortMode currentSort = SortMode.BYTES_DESC;
 
@@ -63,7 +63,7 @@ public class HeapHistogramScreen {
             } else if (key.getCharacter() != null && Character.toLowerCase(key.getCharacter()) == 'r') {
                 loadData();
             }
-            // 🔥 НОВОЕ: Обработка кнопки S для сортировки
+            // Обработка кнопки S для сортировки
             else if (key.getCharacter() != null && Character.toLowerCase(key.getCharacter()) == 's') {
                 currentSort = (currentSort == SortMode.BYTES_DESC) ? SortMode.INSTANCES_DESC : SortMode.BYTES_DESC;
                 applyFilter(); // Пересортировываем список
@@ -104,7 +104,7 @@ public class HeapHistogramScreen {
                     .collect(Collectors.toList());
         }
 
-        // 2. 🔥 НОВОЕ: Применение сортировки
+        // 2.  Применение сортировки
         if (currentSort == SortMode.BYTES_DESC) {
             temp.sort((a, b) -> Long.compare(b.bytes(), a.bytes()));
         } else {
@@ -135,7 +135,7 @@ public class HeapHistogramScreen {
         int headerRow = 4;
         tg.setForegroundColor(TextColor.ANSI.YELLOW);
 
-        // 🔥 Динамические заголовки с индикатором [↓]
+        //  Динамические заголовки с индикатором [↓]
         String instHdr = currentSort == SortMode.INSTANCES_DESC ? "INSTANCES[↓]" : "INSTANCES";
         String bytesHdr = humanReadableBytes ? "SIZE" : "BYTES";
         if (currentSort == SortMode.BYTES_DESC) bytesHdr += "[↓]";
@@ -167,7 +167,7 @@ public class HeapHistogramScreen {
             String bytesStr = formatBytes(r.bytes(), humanReadableBytes);
             String className = demangle(r.className());
 
-            // 🔥 Rank теперь вычисляется на лету (idx + 1), чтобы при сортировке по Instances он шел по порядку (1, 2, 3...)
+            //  Rank теперь вычисляется на лету (idx + 1), чтобы при сортировке по Instances он шел по порядку (1, 2, 3...)
             String line = String.format("%-6d %-15s %-15s %s", (idx + 1), instancesStr, bytesStr, className);
             if (line.length() > width - 2) line = line.substring(0, width - 4) + "...";
 
@@ -187,7 +187,7 @@ public class HeapHistogramScreen {
         // --- FOOTER ---
         tg.setBackgroundColor(TextColor.ANSI.DEFAULT);
         tg.setForegroundColor(TextColor.ANSI.YELLOW);
-        // 🔥 Добавлена подсказка для кнопки [S]
+        // Добавлена подсказка для кнопки [S]
         String help = isFiltering ? " [Enter] Apply Search  [Esc] Cancel " : " [/] Search  [U] Units  [S] Sort  [R] Refresh  [Q] Back ";
         tg.putString(0, height - 1, String.format("%-" + width + "s", help));
     }
