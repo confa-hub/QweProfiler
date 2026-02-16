@@ -5,6 +5,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
+import org.example.profiler.ui.screen.*;
 
 import java.util.Arrays;
 import java.util.List;
@@ -21,9 +22,9 @@ public class MenuScreen implements ScreenView {
             "3. Threads (Manage & Monitor)",
             "4. Memory (Pools & Details)",
             "5. CPU Profiler (Sampling Tree)",
-            "6. JDBC Monitor (SQL Stats)",   // <--- Новое
+            "6. JDBC Monitor (SQL Stats)",
             "7. Heap Histogram (Top Classes)",
-            "8. JMX MBean Browser (Edit)", // <--- Новое
+            "8. JMX MBean Browser (Edit)",
             "9. Back to Process List"
     );
     private int selectedIndex = 0;
@@ -75,7 +76,7 @@ public class MenuScreen implements ScreenView {
     private void handleSelection() throws Exception {
         switch (selectedIndex) {
             case 0 -> new DashboardScreen(screen, pid, displayName).show();
-            case 1 -> new GraphsScreen(screen, pid).show(); // <--- Новый экран
+            case 1 -> new GraphsScreen(screen, pid).show();
             case 2 -> new ThreadsScreen(screen, pid).show();
             case 3 -> new MemoryScreen(screen, pid).show();
             case 4 -> new CpuProfilerScreen(screen, pid).show();
@@ -84,6 +85,5 @@ public class MenuScreen implements ScreenView {
             case 7 -> new MBeansBrowserScreen(screen, pid).show();
             case 8 -> { /* Exit */ }
         }
-        // После возврата из под-экрана экран меню перерисуется
     }
 }

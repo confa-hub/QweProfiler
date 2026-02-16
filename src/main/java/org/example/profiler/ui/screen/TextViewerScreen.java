@@ -1,4 +1,4 @@
-package org.example.profiler.ui;
+package org.example.profiler.ui.screen;
 
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;

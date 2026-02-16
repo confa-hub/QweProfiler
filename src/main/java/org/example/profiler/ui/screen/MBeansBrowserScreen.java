@@ -1,4 +1,4 @@
-package org.example.profiler.ui;
+package org.example.profiler.ui.screen;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -6,6 +6,8 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import org.example.profiler.core.JvmConnector;
+import org.example.profiler.ui.InputWindow;
+import org.example.profiler.ui.ScreenView;
 
 import javax.management.*;
 import javax.management.remote.JMXConnector;
@@ -148,7 +150,7 @@ public class MBeansBrowserScreen implements ScreenView {
 
                     currentMode = ViewMode.BEANS;
                     filterText = "";
-                    applyFilter(); // 🔥 ВОТ ЭТОГО НЕ ХВАТАЛО!
+                    applyFilter();
                 }
             }
             else if (currentMode == ViewMode.BEANS) {

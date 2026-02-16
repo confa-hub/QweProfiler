@@ -19,3 +19,16 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+
+jar {
+    manifest {
+        // Укажи здесь свой главный класс!
+        attributes 'Main-Class': 'org.example.profiler.test.Koj'
+    }
+    // Собираем все зависимости в один архив
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    // Если файлы в библиотеках пересекаются (например, META-INF), исключаем дубликаты
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}

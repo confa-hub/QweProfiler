@@ -1,4 +1,4 @@
-package org.example.profiler.ui;
+package org.example.profiler.ui.screen;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -6,6 +6,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import org.example.profiler.core.JvmConnector;
+import org.example.profiler.ui.ScreenView;
 
 import javax.management.MBeanServerConnection;
 import javax.management.remote.JMXConnector;
@@ -32,9 +33,7 @@ public class MemoryScreen implements ScreenView {
             MBeanServerConnection mbsc = connector.getMBeanServerConnection();
 
             // Получаем прокси для всех пулов памяти
-            // Обрати внимание: мы используем generic метод JMX для получения списка
             List<MemoryPoolMXBean> pools = new ArrayList<>();
-            // В реальном проекте лучше это делать через Factory, но для UI сойдет
             for (Object obj : ManagementFactory.getPlatformMXBeans(mbsc, MemoryPoolMXBean.class)) {
                 pools.add((MemoryPoolMXBean) obj);
             }

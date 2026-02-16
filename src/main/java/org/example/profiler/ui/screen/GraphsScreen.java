@@ -1,4 +1,4 @@
-package org.example.profiler.ui;
+package org.example.profiler.ui.screen;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -8,6 +8,7 @@ import com.googlecode.lanterna.screen.Screen;
 import org.example.profiler.core.JvmConnector;
 import org.example.profiler.core.MetricsCollector;
 import org.example.profiler.model.JvmSnapshot;
+import org.example.profiler.ui.ScreenView;
 
 import javax.management.remote.JMXConnector;
 import java.util.LinkedList;
@@ -179,10 +180,6 @@ public class GraphsScreen implements ScreenView {
             // Рисуем точку (можно использовать '.', '*', 'o' или '+')
             tg.putString(graphX + graphW - 1 - i, graphY + plotY, ".");
 
-            // Опционально: Заливка снизу (как Area Chart) - выглядит красиво
-            // for (int fillY = plotY + 1; fillY < graphH; fillY++) {
-            //    tg.putString(graphX + graphW - 1 - i, graphY + fillY, ":");
-            // }
         }
     }
 

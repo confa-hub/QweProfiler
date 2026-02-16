@@ -1,4 +1,4 @@
-package org.example.profiler.ui;
+package org.example.profiler.ui.screen;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -102,8 +102,6 @@ public class ThreadsScreen {
             }
         }
     }
-
-    // Методы updateDeadlocks, applyFilter, handleFilterInput, updateScroll остаются без изменений
 
     private void updateDeadlocks(java.lang.management.ThreadMXBean bean) {
         long[] ids = bean.findDeadlockedThreads();

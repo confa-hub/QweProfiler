@@ -1,4 +1,4 @@
-package org.example.profiler.ui;
+package org.example.profiler.ui.screen;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -8,6 +8,7 @@ import com.googlecode.lanterna.screen.Screen;
 import org.example.profiler.core.CpuSampler;
 import org.example.profiler.core.JvmConnector;
 import org.example.profiler.model.CallTreeNode;
+import org.example.profiler.ui.ScreenView;
 
 import javax.management.remote.JMXConnector;
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ public class CpuProfilerScreen implements ScreenView {
     private int selectedRow = 0;
     private int scrollOffset = 0;
 
-    // 🔥 НОВЫЙ ФЛАГ: Показывать ли системные потоки
+    // ФЛАГ: Показывать ли системные потоки
     private boolean showSystem = false;
 
     public CpuProfilerScreen(Screen screen, String pid) {
@@ -67,7 +68,7 @@ public class CpuProfilerScreen implements ScreenView {
                             selectedRow = 0;
                             scrollOffset = 0;
                         }
-                        // 🔥 НОВАЯ КНОПКА [S]
+                        // КНОПКА [S]
                         else if (key.getCharacter() != null && (key.getCharacter() == 's' || key.getCharacter() == 'S')) {
                             showSystem = !showSystem; // Переключаем режим
                             // Сбрасываем выделение, так как список изменится

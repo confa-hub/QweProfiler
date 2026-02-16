@@ -1,4 +1,4 @@
-package org.example.profiler.ui;
+package org.example.profiler.ui.screen;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -7,6 +7,7 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.sun.tools.attach.VirtualMachine;
 import com.sun.tools.attach.VirtualMachineDescriptor;
+import org.example.profiler.ui.MenuScreen;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +20,7 @@ public class ProcessSelectorScreen {
     private List<VirtualMachineDescriptor> displayedVms;
 
     private int selectedIndex = 0;
-    private int scrollOffset = 0; // 🔥 Смещение прокрутки
+    private int scrollOffset = 0; //  Смещение прокрутки
 
     private String filterText = "";
     private boolean isFiltering = false;
@@ -63,7 +64,7 @@ public class ProcessSelectorScreen {
             int visibleRows = height - listStartRow - 1; // Сколько строк влезает
 
             for (int i = 0; i < visibleRows; i++) {
-                int currentIndex = i + scrollOffset; // 🔥 Индекс с учетом скролла
+                int currentIndex = i + scrollOffset; //  Индекс с учетом скролла
                 if (currentIndex >= displayedVms.size()) break;
 
                 VirtualMachineDescriptor vm = displayedVms.get(currentIndex);
@@ -118,7 +119,7 @@ public class ProcessSelectorScreen {
             else if (key.getKeyType() == KeyType.ArrowUp) {
                 if (selectedIndex > 0) {
                     selectedIndex--;
-                    // 🔥 Если курсор ушел за верхний край, двигаем скролл вверх
+                    // Если курсор ушел за верхний край, двигаем скролл вверх
                     if (selectedIndex < scrollOffset) {
                         scrollOffset--;
                     }
