@@ -16,7 +16,6 @@ public class ProfilerApp {
             screen.setCursorPosition(null);
 
             new ProcessSelectorScreen(screen).show();
-
             screen.stopScreen();
             System.exit(0);
         } catch (Exception e) {

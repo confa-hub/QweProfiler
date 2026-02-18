@@ -5,33 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5a67c413-d012-4bc6-84ce-fc75d2209729" name="Changes" comment="Улучшен HeapHistogramScreen">
-      <change afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/AppMain.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmAttachService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmMetadata.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmMetadataCollector.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/JvmMetricsFactory.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/MetadataScreen.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/controllers/JvmSelectorScreen.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/interfaces/ScreenController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/jmx/JvmMetricsCollector.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/CpuProfilerScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/CpuProfilerScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/DashboardScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/DashboardScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/GraphsScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/GraphsScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/HeapHistogramScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/HeapHistogramScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/JdbcProfilerScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/JdbcProfilerScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MBeansBrowserScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/MBeansBrowserScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MemoryScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/MemoryScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MenuScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/MenuScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ProcessSelectorScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/ProcessSelectorScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ProfilerApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ProfilerApp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/TextViewerScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/TextViewerScreen.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/ThreadsScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/ThreadsScreen.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ProfilerApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ProfilerApp.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -98,23 +75,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.QweProfiler [:ProfilerApp.main()].executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.QweProfiler [build].executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;SONARLINT_PRECOMMIT_ANALYSIS&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/projects/QweProfiler/src/main/java/org/example/profiler/test&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.QweProfiler [:ProfilerApp.main()].executor": "Run",
+    "Gradle.QweProfiler [build].executor": "Run",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SONARLINT_PRECOMMIT_ANALYSIS": "true",
+    "last_opened_file_path": "C:/projects/QweProfiler/src/main/java/org/example/profiler/test"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\projects\QweProfiler\src\main\java\org\example\profiler\test" />
       <recent name="C:\projects\QweProfiler\src\main\java\org\example\profiler" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.QweProfiler [build]">
+  <component name="RunManager" selected="Application.ProfilerApp">
     <configuration name="ProfilerApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.profiler.ProfilerApp" />
       <module name="QweProfiler.main" />
@@ -183,6 +160,7 @@
       <workItem from="1771092920188" duration="596000" />
       <workItem from="1771145212993" duration="8942000" />
       <workItem from="1771215660359" duration="2415000" />
+      <workItem from="1771304633509" duration="3487000" />
     </task>
     <task id="LOCAL-00001" summary="Реализована работа с Cpu и Memory">
       <option name="closed" value="true" />
