@@ -59,3 +59,5 @@ r
 Bsrc/main/java/org/example/profiler/ui/screen/TextViewerScreen.java,9\4\94119d8fbe36d65a044690a6fed1153b9ee130e8
 o
 ?src/main/java/org/example/profiler/ui/screen/ThreadsScreen.java,e\f\efc3c471fffb19868b204c59bb48c4baa51603fd
+7
+gradlew,5\b\5bbfa66edb4db3c7c33c5181f43510990d3307f9

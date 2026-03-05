@@ -8,7 +8,7 @@
       <change beforePath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/issuestore/index.pb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sonarlint/securityhotspotstore/index.pb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ProfilerApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ProfilerApp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/ThreadsScreen.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/profiler/ui/screen/ThreadsScreen.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,13 +36,7 @@
               <path>
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="QweProfiler" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="QweProfiler" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
-                <item name="build" type="c8890929:TasksNode$1" />
+                <item name="Run Configurations" type="7b0102dc:RunConfigurationsNode" />
               </path>
             </expand>
             <select />
@@ -75,16 +69,16 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.QweProfiler [:ProfilerApp.main()].executor": "Run",
-    "Gradle.QweProfiler [build].executor": "Run",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SONARLINT_PRECOMMIT_ANALYSIS": "true",
-    "last_opened_file_path": "C:/projects/QweProfiler/src/main/java/org/example/profiler/test"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.QweProfiler [:ProfilerApp.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.QweProfiler [build].executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SONARLINT_PRECOMMIT_ANALYSIS&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/projects/QweProfiler/src/main/java/org/example/profiler/test&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\projects\QweProfiler\src\main\java\org\example\profiler\test" />
@@ -161,6 +155,17 @@
       <workItem from="1771145212993" duration="8942000" />
       <workItem from="1771215660359" duration="2415000" />
       <workItem from="1771304633509" duration="3487000" />
+      <workItem from="1771590960366" duration="597000" />
+      <workItem from="1771780605802" duration="564000" />
+      <workItem from="1771787828976" duration="554000" />
+      <workItem from="1772089731693" duration="596000" />
+      <workItem from="1772171998624" duration="599000" />
+      <workItem from="1772354741472" duration="594000" />
+      <workItem from="1772411675435" duration="597000" />
+      <workItem from="1772457283401" duration="598000" />
+      <workItem from="1772514837711" duration="599000" />
+      <workItem from="1772594844246" duration="2269000" />
+      <workItem from="1772690199802" duration="757000" />
     </task>
     <task id="LOCAL-00001" summary="Реализована работа с Cpu и Memory">
       <option name="closed" value="true" />

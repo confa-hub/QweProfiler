@@ -140,7 +140,7 @@ public class ThreadsScreen {
         int width = screen.getTerminalSize().getColumns();
         int height = screen.getTerminalSize().getRows();
 
-        // --- HEADER (Чистый заголовок) ---
+        // --- HEADER  ---
         if (deadlockedIds.length > 0) {
             tg.setBackgroundColor(TextColor.ANSI.RED);
             tg.setForegroundColor(TextColor.ANSI.WHITE);
